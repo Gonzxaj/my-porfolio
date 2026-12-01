@@ -16,7 +16,7 @@ export default function Experience({ onSelect, focus, onFocusDone, onNearChange,
   const person = useRef()
 
   return (
-    <Canvas shadows dpr={[1, 2]}>
+    <Canvas shadows="percentage" dpr={[1, 2]}>
       <color attach="background" args={[BACKGROUND]} />
       <IsoCamera />
       <Lights />
