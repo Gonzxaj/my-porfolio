@@ -1,4 +1,3 @@
-import { DESKTOP_ITEMS } from './desktop.js'
 import { JOBS, PERSONAL_PROJECTS, PROFILE, WORK_PROJECTS } from './index.js'
 
 // Lugares interactivos de la habitación.
@@ -10,8 +9,6 @@ import { JOBS, PERSONAL_PROJECTS, PROFILE, WORK_PROJECTS } from './index.js'
 // - area: prefijos de nodos que definen dónde se mide esa distancia (default: nodes)
 
 const current = JOBS.find((j) => j.current)
-// Icons shown on the PC screens' miniature desktop
-const icons = DESKTOP_ITEMS.map(({ title, color }) => ({ title, color }))
 const recent = [...PERSONAL_PROJECTS, ...WORK_PROJECTS].map((p) => p.slug)
 
 export const SECTIONS = {
@@ -35,19 +32,13 @@ export const SECTIONS = {
         lines: ['$ ls proyectos/', ...recent.slice(0, 4).map((t) => `  ${t}`), '$ _'],
         accent: '#4ade80',
         mono: true,
-        desktop: { windowTitle: 'Terminal', icons },
       },
       MONITOR_02: {
         lines: ['$ git log --oneline', ...PERSONAL_PROJECTS.map((p) => `feat: ${p.slug}`), 'feat: portfolio-3d'],
         accent: '#60a5fa',
         mono: true,
-        desktop: { windowTitle: 'Terminal', icons },
       },
-      LAPTOP: {
-        lines: ['CONTACTO', 'github.com/Gonzxaj', 'click para entrar'],
-        accent: '#f472b6',
-        desktop: { windowTitle: 'Contacto', icons },
-      },
+      LAPTOP: { lines: ['CONTACTO', 'github.com/Gonzxaj', 'click para entrar'], accent: '#f472b6' },
     },
   },
   skills: {
