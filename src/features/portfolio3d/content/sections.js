@@ -32,13 +32,15 @@ export const SECTIONS = {
         lines: ['$ ls proyectos/', ...recent.slice(0, 4).map((t) => `  ${t}`), '$ _'],
         accent: '#4ade80',
         mono: true,
+        wallpaper: true,
       },
       MONITOR_02: {
         lines: ['$ git log --oneline', ...PERSONAL_PROJECTS.map((p) => `feat: ${p.slug}`), 'feat: portfolio-3d'],
         accent: '#60a5fa',
         mono: true,
+        wallpaper: true,
       },
-      LAPTOP: { lines: ['CONTACTO', 'github.com/Gonzxaj', 'click para entrar'], accent: '#f472b6' },
+      LAPTOP: { lines: ['CONTACTO', 'github.com/Gonzxaj', 'click para entrar'], accent: '#f472b6', wallpaper: true },
     },
   },
   skills: {
