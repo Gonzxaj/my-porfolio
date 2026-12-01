@@ -1,5 +1,7 @@
-// Personal data and social links. Contact values come from the same env vars
-// as the site's Contact section (declared in astro.config.mjs under `env.schema`).
+// Personal data comes from src/data/profile.ts (same as the site). Contact values
+// come from the same env vars as the site's Contact section (see `env.schema` in astro.config.mjs).
+import { profile } from '../../../data/profile.ts'
+import { LANG } from './lang.js'
 import { CONTACT_EMAIL, CONTACT_LOCATION, GITHUB_URL, LINKEDIN_URL } from 'astro:env/client'
 
 // `icon`: name in components/common/AppIcon.jsx
@@ -9,15 +11,14 @@ const LINKS = [
   { id: 'dockerhub', label: 'Docker Hub', url: 'https://hub.docker.com/u/gonzxa', icon: 'Docker', color: '#1D63ED' },
 ]
 
+const { fullName, role, description, aboutParagraphs } = profile[LANG]
+
 export const PROFILE = {
-  name: 'Gonzalo Carranza',
-  role: 'Full Stack Developer',
+  name: fullName,
+  role,
   location: CONTACT_LOCATION,
   email: CONTACT_EMAIL,
-  about: [
-    'Desarrollador full stack orientado al backend, especializado en Django y Go.',
-    'Me gusta construir APIs robustas, automatizar infraestructura con Docker y armar herramientas self-hosted.',
-  ],
+  about: [description, ...aboutParagraphs],
   // Links without a configured URL are hidden
   links: LINKS.filter((link) => link.url),
 }

@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { profile } from '../data/profile';
 import PersonalPicture from '../static/img/personal-picture.webp';
 
 interface Props {
@@ -11,25 +12,18 @@ const { lang = 'es' } = Astro.props;
 const i18n = {
   es: {
     greeting: 'Hola, soy',
-    name: 'Gonzalo',
-    role: 'Full Stack Developer',
-    roleHighlight: 'orientado al backend',
-    description: 'Construyo sistemas reales y escalables en producción. APIs robustas, procesamiento asincrónico e integraciones complejas con Django desde Argentina 🇦🇷',
     ctaPrimary: 'Ver proyectos',
     ctaSecondary: 'Contacto',
   },
   en: {
     greeting: "Hi, I'm",
-    name: 'Gonzalo',
-    role: 'Full Stack Developer',
-    roleHighlight: 'backend-oriented',
-    description: 'I build real, scalable systems running in production. Robust APIs, async processing and complex integrations with Django from Argentina 🇦🇷',
     ctaPrimary: 'View projects',
     ctaSecondary: 'Contact',
   },
 };
 
-const t = i18n[lang];
+const { name, role, roleHighlight, description } = profile[lang];
+const t = { ...i18n[lang], name, role, roleHighlight, description };
 ---
 
 <section id="home" class="container mx-auto px-4 py-20 sm:py-28 md:py-32">

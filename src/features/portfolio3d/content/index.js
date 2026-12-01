@@ -4,8 +4,9 @@ import { experience } from '../../../data/experience.ts'
 import { projects } from '../../../data/projects.ts'
 import { personalProjects } from '../../../data/personalProjects.ts'
 import { slugify } from '../utils/slugify.js'
+import { LANG } from './lang.js'
 
-export const LANG = 'es'
+export { LANG }
 
 export const JOBS = experience[LANG]
 export const WORK_PROJECTS = projects[LANG].map((p) => ({ ...p, slug: p.slug ?? slugify(p.title) }))
