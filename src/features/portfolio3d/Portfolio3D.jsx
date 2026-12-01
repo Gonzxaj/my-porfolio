@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './portfolio3d.css'
 import Experience from './components/scene/Experience.jsx'
 import ComputerScreen from './components/computer/ComputerScreen.jsx'
+import HoverTooltip from './components/ui/HoverTooltip.jsx'
 import Hint from './components/ui/Hint.jsx'
 import InteractToast from './components/ui/InteractToast.jsx'
 import Loader from './components/ui/Loader.jsx'
@@ -13,6 +14,7 @@ import { useKeyPress } from './hooks/useKeyPress.js'
 
 export default function Portfolio3D() {
   const [section, setSection] = useState(null) // panel abierto
+  const [hovered, setHovered] = useState(null) // section under the cursor
   const [nearby, setNearby] = useState(null) // sección cerca del personaje
   const pc = useFocusMode()
   const inRoom = pc.phase === 'room'
@@ -35,10 +37,12 @@ export default function Portfolio3D() {
         onSelect={select}
         focus={pc.cameraFocus && SECTIONS[pc.cameraFocus].focus}
         onFocusDone={pc.cameraDone}
+        onHover={setHovered}
         onNearChange={setNearby}
         interactive={inRoom}
       />
       <Loader />
+      {inRoom && hovered && hovered !== section && <HoverTooltip section={SECTIONS[hovered]} />}
 
       {inRoom && <Hint>Flechas para caminar · Acercate a algo o hacé click para verlo</Hint>}
       {showToast && <InteractToast title={SECTIONS[nearby].title} onActivate={() => select(nearby)} />}

@@ -76,6 +76,29 @@
   80% { transform: translateY(2px); box-shadow: 0 1px 0 #b97a22; }
 }
 
+/* Tooltip that follows the cursor over interactive objects */
+.p3d-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  max-width: 240px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 179, 71, 0.35);
+  background: rgba(17, 19, 28, 0.94);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  color: #e5e7eb;
+  font-size: 13px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.p3d-tooltip strong { color: #ffb347; font-weight: 600; font-size: 14px; }
+.p3d-tooltip em { font-style: normal; font-size: 11px; color: #9ca3af; margin-top: 2px; }
+
 .p3d-panel {
   position: fixed;
   top: 24px;

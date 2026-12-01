@@ -11,8 +11,9 @@ import Person from '../models/Person.jsx'
 
 // The whole 3D scene.
 // - focus: .glb node whose screen the camera travels to (or null)
+// - onHover: section under the cursor (or null)
 // - onNearChange: section the character is near (or null)
-export default function Experience({ onSelect, focus, onFocusDone, onNearChange, interactive = true }) {
+export default function Experience({ onSelect, onHover, focus, onFocusDone, onNearChange, interactive = true }) {
   const person = useRef()
 
   return (
@@ -21,7 +22,7 @@ export default function Experience({ onSelect, focus, onFocusDone, onNearChange,
       <IsoCamera />
       <Lights />
       <Suspense fallback={null}>
-        <Room onSelect={onSelect} interactive={interactive} />
+        <Room onSelect={onSelect} onHover={onHover} interactive={interactive} />
         <Person controllable={interactive} bodyRef={person} />
       </Suspense>
       <CameraControls />

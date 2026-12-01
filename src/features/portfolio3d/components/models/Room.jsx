@@ -10,7 +10,7 @@ const NODES = Object.keys(NODE_SECTION)
 const nodeOf = (obj) => findNamedAncestor(obj, NODES)
 const sectionOf = (obj) => NODE_SECTION[nodeOf(obj)] ?? null
 
-export default function Room({ onSelect, interactive = true }) {
+export default function Room({ onSelect, onHover, interactive = true }) {
   const { scene } = useGLTF(MODELS.room, DRACO)
   const [hovered, setHovered] = useState(null)
 
@@ -41,6 +41,7 @@ export default function Room({ onSelect, interactive = true }) {
   }, [interactive])
 
   useHoverHighlight(sectionMeshes, hovered)
+  useEffect(() => onHover?.(hovered), [hovered, onHover])
 
   return (
     <primitive
