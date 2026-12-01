@@ -22,8 +22,9 @@
 
 .pc-exit {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  /* Sits inside the taskbar (48px high) so it never covers a window's own buttons */
+  bottom: 6px;
+  right: 8px;
   z-index: 10003;
   display: grid;
   place-items: center;

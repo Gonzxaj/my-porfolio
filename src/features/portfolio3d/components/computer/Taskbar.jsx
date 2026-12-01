@@ -38,7 +38,8 @@ export default function Taskbar({ tasks, activeId, onTaskClick, onStartClick, on
       </div>
 
       {/* System tray */}
-      <div className="flex items-center gap-3 px-3 text-gray-300 text-xs">
+      {/* Right margin leaves room for the power-off button (ComputerScreen) */}
+      <div className="flex items-center gap-3 pl-3 pr-12 text-gray-300 text-xs">
         <button onClick={onShowDesktop} className="hover:text-white transition-colors" title="Mostrar escritorio">
           <Clock size={16} />
         </button>

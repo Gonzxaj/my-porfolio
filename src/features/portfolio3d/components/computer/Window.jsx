@@ -32,7 +32,7 @@ export default function Window({ title, color, width = 520, height = 380, zIndex
   const [maximized, setMaximized] = useState(false)
 
   const style = maximized
-    ? { left: 0, top: 0, width: '100%', height: '100%', zIndex }
+    ? { left: 0, top: 0, width: '100%', height: `calc(100% - ${TASKBAR}px)`, zIndex }
     : {
         left: position.x,
         top: position.y,
