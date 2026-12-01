@@ -1,0 +1,47 @@
+/* Screen power on / off (CRT monitor style) */
+.pc-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  transform-origin: center;
+}
+.pc-screen--on { animation: pc-on 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.pc-screen--off { animation: pc-off 0.45s ease-in both; }
+
+@keyframes pc-on {
+  0% { transform: scale(0.6, 0.004); filter: brightness(6); opacity: 0; }
+  15% { transform: scale(1, 0.004); filter: brightness(6); opacity: 1; }
+  55% { transform: scale(1, 1); filter: brightness(1.8) saturate(0.4); }
+  100% { transform: scale(1, 1); filter: none; }
+}
+@keyframes pc-off {
+  0% { transform: scale(1, 1); filter: none; opacity: 1; }
+  60% { transform: scale(1, 0.004); filter: brightness(5); opacity: 1; }
+  100% { transform: scale(0, 0.004); filter: brightness(8); opacity: 0; }
+}
+
+.pc-exit {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10003;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  color: #e5e7eb;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  transition: background 0.15s;
+}
+.pc-exit:hover { background: rgba(239, 68, 68, 0.85); }
+
+/* Windows and menu appear with a small pop */
+.pc-window, .pc-pop { animation: pc-pop 0.16s ease-out; }
+@keyframes pc-pop { from { opacity: 0; transform: scale(0.96) translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-screen--on, .pc-screen--off, .pc-window, .pc-pop { animation-duration: 0.01s; }
+}

@@ -10,15 +10,22 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/react": "7.1.9",
     "@astrojs/sitemap": "3.7.4",
-    "@tailwindcss/vite": "4.3.5",
     "@fontsource-variable/onest": "5.3.1",
     "@playform/compress": "0.2.5",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.1",
+    "@tailwindcss/vite": "4.3.5",
     "astro": "7.4.10",
     "astro-compressor": "2.0.1",
     "astro-icon": "1.2.0",
     "astro-robots-txt": "1.0.0",
-    "tailwindcss": "4.3.5"
+    "lucide-react": "1.50.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "three": "0.186.1"
   },
   "module": "index.ts",
   "devDependencies": {
